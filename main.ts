@@ -35,7 +35,7 @@ if (accounts.size !== 1) {
 }
 if (ids.size !== posts.length) throw new Error("posts must be distinct status ids");
 
-const outDir = join(here, "output");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "output");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "POSTS.json"), JSON.stringify({ posts }, null, 2) + "\n");
 const account = [...accounts][0];
